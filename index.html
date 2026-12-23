@@ -113,7 +113,7 @@ body.dark .time-unit strong{color:#e8d18a}
       <blockquote>“Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.”</blockquote>
       <cite>— Luke 2:11 (NIV)</cite>
     </div>
-    <div class="signature">With warm wishes, <br>NGOGA Blaise</div>
+    <div class="signature">With warm wishes, <br><span id="greetingSender">NGOGA Blaise</span></div>
     <div class="hero-actions">
       <button class="primary" id="shareBtn" type="button">↗ Share this greeting</button>
       <button class="secondary" id="copyBtn" type="button">▢ Copy message</button>
@@ -194,6 +194,11 @@ setInterval(updateCountdown,1000);
 const baseGreeting = "Merry Christmas and Happy New Year! May this festive season bring peace to your heart, joy to your home, and hope for the days ahead. May the New Year open doors to fresh opportunities, meaningful progress, and beautiful memories.";
 const visitorNameInput = document.getElementById('visitorName');
 const sharedBy = document.getElementById('sharedBy');
+const greetingSender = document.getElementById('greetingSender');
+
+function updateGreetingSender(sender = '') {
+  greetingSender.textContent = sender || 'NGOGA Blaise';
+}
 
 // If this page was opened from a personalized link, show who shared it.
 // This never changes the permanent creator credit: NGOGA Blaise.
@@ -202,10 +207,15 @@ if (incomingSender) {
   const safeSender = incomingSender.trim().slice(0, 40);
   if (safeSender) {
     visitorNameInput.value = safeSender;
+    updateGreetingSender(safeSender);
     sharedBy.hidden = false;
     sharedBy.textContent = `A personal greeting shared by ${safeSender}`;
   }
 }
+
+visitorNameInput.addEventListener('input', () => {
+  updateGreetingSender(visitorNameInput.value.trim().slice(0, 40));
+});
 
 function currentGreeting(sender = '') {
   const closing = sender ? `Best wishes from ${sender}.` : 'With warm wishes, NGOGA Blaise.';
@@ -224,6 +234,7 @@ function getSenderName() {
     sender = (window.prompt('What name should appear as the sender?') || '').trim();
     if (sender) visitorNameInput.value = sender.slice(0, 40);
   }
+  updateGreetingSender(sender.slice(0, 40));
   return sender.slice(0, 40);
 }
 
